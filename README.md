@@ -1,5 +1,7 @@
 # IncidentHub
 
+[![CI](https://github.com/carlosatencia27/incidenthub/actions/workflows/ci.yml/badge.svg)](https://github.com/carlosatencia27/incidenthub/actions/workflows/ci.yml)
+
 **Gestión de incidentes de seguridad con evidencia que se puede comprobar.** Recibe las alertas de
 [SentinelSOC](https://github.com/carlosatencia27/sentinelsoc), las une en incidentes, guarda la evidencia con cadena de
 custodia, arma la línea de tiempo y escribe el informe. Empresa ficticia (Acme Andina) y datos sintéticos.
