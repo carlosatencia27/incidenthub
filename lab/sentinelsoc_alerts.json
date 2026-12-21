@@ -1,0 +1,1161 @@
+{
+ "_origen": "Alertas reales generadas por SentinelSOC (github.com/carlosatencia27/sentinelsoc) con su laboratorio sintético de Acme Andina, exportadas tal cual desde GET /api/alerts/{id} (sin investigaciones ni auditoría).",
+ "alerts": [
+  {
+   "id": 1,
+   "rule": "ssh_bruteforce_then_success",
+   "title": "Fuerza bruta SSH seguida de un acceso exitoso desde IP nueva",
+   "level": "critical",
+   "status": "new",
+   "techniques": [
+    "T1110.001",
+    "T1078"
+   ],
+   "entities": {
+    "source.ip": [
+     "203.0.113.66"
+    ],
+    "user.name": [
+     "deploy"
+    ],
+    "host.name": [
+     "web-01"
+    ]
+   },
+   "first_seen": "2026-12-18T11:05:00+00:00",
+   "last_seen": "2026-12-18T11:07:50+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1110.001",
+     "name": "Brute Force: Password Guessing",
+     "tactic": "credential_access",
+     "url": "https://attack.mitre.org/techniques/T1110/001/"
+    },
+    {
+     "id": "T1078",
+     "name": "Valid Accounts",
+     "tactic": "initial_access",
+     "url": "https://attack.mitre.org/techniques/T1078/"
+    }
+   ],
+   "events": [
+    {
+     "id": "51ce489ba767e560",
+     "ts": "2026-12-18T11:05:00+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:05:00+00:00 web-01 sshd[3000]: Failed password for invalid user ubuntu from 203.0.113.66 port 30526 ssh2"
+    },
+    {
+     "id": "d198543b37997c7e",
+     "ts": "2026-12-18T11:05:04+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:05:04+00:00 web-01 sshd[3001]: Failed password for invalid user oracle from 203.0.113.66 port 61469 ssh2"
+    },
+    {
+     "id": "3ba70111143bedc8",
+     "ts": "2026-12-18T11:05:08+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:05:08+00:00 web-01 sshd[3002]: Failed password for deploy from 203.0.113.66 port 48495 ssh2"
+    },
+    {
+     "id": "23c4283ff33b2259",
+     "ts": "2026-12-18T11:05:12+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:05:12+00:00 web-01 sshd[3003]: Failed password for invalid user oracle from 203.0.113.66 port 35414 ssh2"
+    },
+    {
+     "id": "bf249d7f45b68a9d",
+     "ts": "2026-12-18T11:05:16+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:05:16+00:00 web-01 sshd[3004]: Failed password for invalid user oracle from 203.0.113.66 port 46236 ssh2"
+    },
+    {
+     "id": "69253aee4eb94a42",
+     "ts": "2026-12-18T11:05:20+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "test",
+     "original": "2026-12-18T11:05:20+00:00 web-01 sshd[3005]: Failed password for invalid user test from 203.0.113.66 port 39993 ssh2"
+    },
+    {
+     "id": "7c0b055d1cd3db58",
+     "ts": "2026-12-18T11:05:24+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:05:24+00:00 web-01 sshd[3006]: Failed password for invalid user ubuntu from 203.0.113.66 port 63504 ssh2"
+    },
+    {
+     "id": "fa836093cf5b22c2",
+     "ts": "2026-12-18T11:05:28+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:05:28+00:00 web-01 sshd[3007]: Failed password for invalid user admin from 203.0.113.66 port 46349 ssh2"
+    },
+    {
+     "id": "9280709b228cea57",
+     "ts": "2026-12-18T11:05:32+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:05:32+00:00 web-01 sshd[3008]: Failed password for deploy from 203.0.113.66 port 37537 ssh2"
+    },
+    {
+     "id": "cf7d89199ae23ead",
+     "ts": "2026-12-18T11:05:36+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:05:36+00:00 web-01 sshd[3009]: Failed password for deploy from 203.0.113.66 port 46210 ssh2"
+    },
+    {
+     "id": "5fa69753121ed010",
+     "ts": "2026-12-18T11:05:40+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:05:40+00:00 web-01 sshd[3010]: Failed password for invalid user ubuntu from 203.0.113.66 port 58125 ssh2"
+    },
+    {
+     "id": "c42a622f71a10fed",
+     "ts": "2026-12-18T11:05:44+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:05:44+00:00 web-01 sshd[3011]: Failed password for invalid user admin from 203.0.113.66 port 61057 ssh2"
+    },
+    {
+     "id": "18cc4495639bfd26",
+     "ts": "2026-12-18T11:05:48+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:05:48+00:00 web-01 sshd[3012]: Failed password for invalid user ubuntu from 203.0.113.66 port 36754 ssh2"
+    },
+    {
+     "id": "17fa851ade65c560",
+     "ts": "2026-12-18T11:05:52+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:05:52+00:00 web-01 sshd[3013]: Failed password for invalid user ubuntu from 203.0.113.66 port 62920 ssh2"
+    },
+    {
+     "id": "cb7df558a3b7ff34",
+     "ts": "2026-12-18T11:05:56+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "test",
+     "original": "2026-12-18T11:05:56+00:00 web-01 sshd[3014]: Failed password for invalid user test from 203.0.113.66 port 41874 ssh2"
+    },
+    {
+     "id": "258725b4b400159d",
+     "ts": "2026-12-18T11:06:00+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:06:00+00:00 web-01 sshd[3015]: Failed password for invalid user admin from 203.0.113.66 port 39746 ssh2"
+    },
+    {
+     "id": "024ba6ed057c40e8",
+     "ts": "2026-12-18T11:06:04+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:06:04+00:00 web-01 sshd[3016]: Failed password for invalid user admin from 203.0.113.66 port 37894 ssh2"
+    },
+    {
+     "id": "10780858bfad2ee7",
+     "ts": "2026-12-18T11:06:08+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:06:08+00:00 web-01 sshd[3017]: Failed password for invalid user admin from 203.0.113.66 port 56298 ssh2"
+    },
+    {
+     "id": "e84ae948de02a542",
+     "ts": "2026-12-18T11:06:12+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:06:12+00:00 web-01 sshd[3018]: Failed password for root from 203.0.113.66 port 47947 ssh2"
+    },
+    {
+     "id": "bf1352c292da41fd",
+     "ts": "2026-12-18T11:06:16+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:06:16+00:00 web-01 sshd[3019]: Failed password for invalid user admin from 203.0.113.66 port 39581 ssh2"
+    },
+    {
+     "id": "6544fb375d43a8e5",
+     "ts": "2026-12-18T11:06:20+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:06:20+00:00 web-01 sshd[3020]: Failed password for invalid user oracle from 203.0.113.66 port 31157 ssh2"
+    },
+    {
+     "id": "cb3a2fe94a552392",
+     "ts": "2026-12-18T11:06:24+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "test",
+     "original": "2026-12-18T11:06:24+00:00 web-01 sshd[3021]: Failed password for invalid user test from 203.0.113.66 port 43083 ssh2"
+    },
+    {
+     "id": "9802746cb0a1baff",
+     "ts": "2026-12-18T11:06:28+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:06:28+00:00 web-01 sshd[3022]: Failed password for root from 203.0.113.66 port 33339 ssh2"
+    },
+    {
+     "id": "b2d771f39d002696",
+     "ts": "2026-12-18T11:06:32+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:06:32+00:00 web-01 sshd[3023]: Failed password for invalid user oracle from 203.0.113.66 port 56692 ssh2"
+    },
+    {
+     "id": "c7b1bfaa0e4a1bab",
+     "ts": "2026-12-18T11:06:36+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "test",
+     "original": "2026-12-18T11:06:36+00:00 web-01 sshd[3024]: Failed password for invalid user test from 203.0.113.66 port 50083 ssh2"
+    },
+    {
+     "id": "ff609f56098d5b07",
+     "ts": "2026-12-18T11:06:40+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:06:40+00:00 web-01 sshd[3025]: Failed password for invalid user ubuntu from 203.0.113.66 port 45166 ssh2"
+    },
+    {
+     "id": "8266cb77cdcf18c9",
+     "ts": "2026-12-18T11:06:44+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:06:44+00:00 web-01 sshd[3026]: Failed password for invalid user admin from 203.0.113.66 port 52031 ssh2"
+    },
+    {
+     "id": "708db24603cf476d",
+     "ts": "2026-12-18T11:06:48+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:06:48+00:00 web-01 sshd[3027]: Failed password for invalid user oracle from 203.0.113.66 port 61404 ssh2"
+    },
+    {
+     "id": "a04526057b8072f4",
+     "ts": "2026-12-18T11:06:52+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:06:52+00:00 web-01 sshd[3028]: Failed password for root from 203.0.113.66 port 63414 ssh2"
+    },
+    {
+     "id": "0ac2420025c24ca6",
+     "ts": "2026-12-18T11:06:56+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:06:56+00:00 web-01 sshd[3029]: Failed password for invalid user oracle from 203.0.113.66 port 33385 ssh2"
+    },
+    {
+     "id": "8f0e854342db7a26",
+     "ts": "2026-12-18T11:07:00+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:07:00+00:00 web-01 sshd[3030]: Failed password for deploy from 203.0.113.66 port 37212 ssh2"
+    },
+    {
+     "id": "ac2cf4b2ddaafbed",
+     "ts": "2026-12-18T11:07:04+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:07:04+00:00 web-01 sshd[3031]: Failed password for deploy from 203.0.113.66 port 53827 ssh2"
+    },
+    {
+     "id": "5414a262cf3fb6ae",
+     "ts": "2026-12-18T11:07:08+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:07:08+00:00 web-01 sshd[3032]: Failed password for deploy from 203.0.113.66 port 53004 ssh2"
+    },
+    {
+     "id": "46ed58e64de2492b",
+     "ts": "2026-12-18T11:07:12+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "ubuntu",
+     "original": "2026-12-18T11:07:12+00:00 web-01 sshd[3033]: Failed password for invalid user ubuntu from 203.0.113.66 port 57398 ssh2"
+    },
+    {
+     "id": "ac72eebea9d46fba",
+     "ts": "2026-12-18T11:07:16+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:07:16+00:00 web-01 sshd[3034]: Failed password for invalid user admin from 203.0.113.66 port 50961 ssh2"
+    },
+    {
+     "id": "cc5e5581e6386c3c",
+     "ts": "2026-12-18T11:07:20+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:07:20+00:00 web-01 sshd[3035]: Failed password for root from 203.0.113.66 port 41911 ssh2"
+    },
+    {
+     "id": "3bf6594913c87e0a",
+     "ts": "2026-12-18T11:07:24+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:07:24+00:00 web-01 sshd[3036]: Failed password for root from 203.0.113.66 port 30035 ssh2"
+    },
+    {
+     "id": "03d9fc8c648fd07b",
+     "ts": "2026-12-18T11:07:28+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "root",
+     "original": "2026-12-18T11:07:28+00:00 web-01 sshd[3037]: Failed password for root from 203.0.113.66 port 51078 ssh2"
+    },
+    {
+     "id": "0e77e8858a70722b",
+     "ts": "2026-12-18T11:07:32+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "admin",
+     "original": "2026-12-18T11:07:32+00:00 web-01 sshd[3038]: Failed password for invalid user admin from 203.0.113.66 port 48698 ssh2"
+    },
+    {
+     "id": "5529e73512530bdc",
+     "ts": "2026-12-18T11:07:36+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": "oracle",
+     "original": "2026-12-18T11:07:36+00:00 web-01 sshd[3039]: Failed password for invalid user oracle from 203.0.113.66 port 48360 ssh2"
+    },
+    {
+     "id": "2300694790d0c27e",
+     "ts": "2026-12-18T11:07:50+00:00",
+     "dataset": "linux.auth",
+     "action": "ssh_login",
+     "outcome": "success",
+     "source_ip": "203.0.113.66",
+     "user": "deploy",
+     "original": "2026-12-18T11:07:50+00:00 web-01 sshd[3100]: Accepted password for deploy from 203.0.113.66 port 51123 ssh2"
+    }
+   ],
+   "actions": [
+    {
+     "id": 1,
+     "alert_id": 1,
+     "action": "enrich_ip",
+     "target": "203.0.113.66",
+     "params": {},
+     "requires_approval": false,
+     "playbook": "contener-cuenta-comprometida",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.432072+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.437666+00:00",
+     "result": {
+      "ip": "203.0.113.66",
+      "private": true,
+      "events": 41,
+      "datasets": [
+       "linux.auth"
+      ],
+      "first_seen": "2026-12-18T11:05:00+00:00",
+      "last_seen": "2026-12-18T11:07:50+00:00",
+      "users_tried": [
+       "admin",
+       "deploy",
+       "oracle",
+       "root",
+       "test",
+       "ubuntu"
+      ],
+      "threat_intel": "lista-sintetica: fuerza bruta SSH reportada"
+     }
+    },
+    {
+     "id": 2,
+     "alert_id": 1,
+     "action": "create_ticket",
+     "target": null,
+     "params": {
+      "priority": "P1"
+     },
+     "requires_approval": false,
+     "playbook": "contener-cuenta-comprometida",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.441924+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.445023+00:00",
+     "result": {
+      "ticket": "SOC-0001",
+      "priority": "P1"
+     }
+    },
+    {
+     "id": 3,
+     "alert_id": 1,
+     "action": "block_ip",
+     "target": "203.0.113.66",
+     "params": {
+      "duration": "24h"
+     },
+     "requires_approval": true,
+     "playbook": "contener-cuenta-comprometida",
+     "status": "pending_approval",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.449933+00:00",
+     "decided_at": null,
+     "executed_at": null,
+     "result": null
+    },
+    {
+     "id": 4,
+     "alert_id": 1,
+     "action": "disable_user",
+     "target": "deploy",
+     "params": {},
+     "requires_approval": true,
+     "playbook": "contener-cuenta-comprometida",
+     "status": "pending_approval",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.453571+00:00",
+     "decided_at": null,
+     "executed_at": null,
+     "result": null
+    },
+    {
+     "id": 5,
+     "alert_id": 1,
+     "action": "notify",
+     "target": null,
+     "params": {},
+     "requires_approval": false,
+     "playbook": "notificar-todo-lo-alto",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.456176+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.457017+00:00",
+     "result": {
+      "channel": "#soc-alertas",
+      "text": "[CRITICAL] Fuerza bruta SSH seguida de un acceso exitoso desde IP nueva"
+     }
+    }
+   ],
+   "merged_alerts": []
+  },
+  {
+   "id": 2,
+   "rule": "sudo_root_shell",
+   "title": "Shell de root obtenida con sudo",
+   "level": "high",
+   "status": "new",
+   "techniques": [
+    "T1548.003"
+   ],
+   "entities": {
+    "source.ip": [],
+    "user.name": [
+     "deploy"
+    ],
+    "host.name": [
+     "web-01"
+    ]
+   },
+   "first_seen": "2026-12-18T11:08:50+00:00",
+   "last_seen": "2026-12-18T11:08:50+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1548.003",
+     "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+     "tactic": "privilege_escalation",
+     "url": "https://attack.mitre.org/techniques/T1548/003/"
+    }
+   ],
+   "events": [
+    {
+     "id": "4d43b0fd073e8423",
+     "ts": "2026-12-18T11:08:50+00:00",
+     "dataset": "linux.auth",
+     "action": "sudo",
+     "outcome": "success",
+     "source_ip": null,
+     "user": "deploy",
+     "original": "2026-12-18T11:08:50+00:00 web-01 sudo[3101]: deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash"
+    }
+   ],
+   "actions": [
+    {
+     "id": 6,
+     "alert_id": 2,
+     "action": "create_ticket",
+     "target": null,
+     "params": {
+      "priority": "P1"
+     },
+     "requires_approval": false,
+     "playbook": "escalada-de-privilegios",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.465886+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.468288+00:00",
+     "result": {
+      "ticket": "SOC-0002",
+      "priority": "P1"
+     }
+    },
+    {
+     "id": 7,
+     "alert_id": 2,
+     "action": "notify",
+     "target": null,
+     "params": {},
+     "requires_approval": false,
+     "playbook": "notificar-todo-lo-alto",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.471534+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.472185+00:00",
+     "result": {
+      "channel": "#soc-alertas",
+      "text": "[HIGH] Shell de root obtenida con sudo"
+     }
+    }
+   ],
+   "merged_alerts": []
+  },
+  {
+   "id": 3,
+   "rule": "web_scanner_ua",
+   "title": "Herramienta de escaneo de vulnerabilidades contra el sitio",
+   "level": "medium",
+   "status": "new",
+   "techniques": [
+    "T1595.002"
+   ],
+   "entities": {
+    "source.ip": [
+     "198.51.100.23"
+    ],
+    "user.name": [],
+    "host.name": []
+   },
+   "first_seen": "2026-12-18T10:10:00+00:00",
+   "last_seen": "2026-12-18T10:10:12+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1595.002",
+     "name": "Active Scanning: Vulnerability Scanning",
+     "tactic": "reconnaissance",
+     "url": "https://attack.mitre.org/techniques/T1595/002/"
+    }
+   ],
+   "events": [
+    {
+     "id": "80e2b04e33f00ff6",
+     "ts": "2026-12-18T10:10:00+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:00 +0000] \"GET /admin HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "0b8e20c7b9a6d9f4",
+     "ts": "2026-12-18T10:10:01+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:01 +0000] \"GET /phpmyadmin/ HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "f6226cf504118a5c",
+     "ts": "2026-12-18T10:10:02+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:02 +0000] \"GET /backup.zip HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "ada835f845ad2357",
+     "ts": "2026-12-18T10:10:03+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:03 +0000] \"GET /server-status HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "01017f469dd8b545",
+     "ts": "2026-12-18T10:10:04+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:04 +0000] \"GET /cgi-bin/test.cgi HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "3cbcf6a96022968b",
+     "ts": "2026-12-18T10:10:10+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:10 +0000] \"GET /.env HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "4eac14c1b2136cc5",
+     "ts": "2026-12-18T10:10:11+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:11 +0000] \"GET /.git/config HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "1bbd2197b81a1ee3",
+     "ts": "2026-12-18T10:10:12+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:12 +0000] \"GET /wp-config.php.bak HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    }
+   ],
+   "actions": [],
+   "merged_alerts": []
+  },
+  {
+   "id": 4,
+   "rule": "web_sensitive_files",
+   "title": "Búsqueda de archivos con secretos en el servidor web",
+   "level": "medium",
+   "status": "new",
+   "techniques": [
+    "T1552.001"
+   ],
+   "entities": {
+    "source.ip": [
+     "198.51.100.23"
+    ],
+    "user.name": [],
+    "host.name": []
+   },
+   "first_seen": "2026-12-18T10:10:10+00:00",
+   "last_seen": "2026-12-18T10:10:12+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1552.001",
+     "name": "Unsecured Credentials: Credentials In Files",
+     "tactic": "credential_access",
+     "url": "https://attack.mitre.org/techniques/T1552/001/"
+    }
+   ],
+   "events": [
+    {
+     "id": "3cbcf6a96022968b",
+     "ts": "2026-12-18T10:10:10+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:10 +0000] \"GET /.env HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "4eac14c1b2136cc5",
+     "ts": "2026-12-18T10:10:11+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:11 +0000] \"GET /.git/config HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    },
+    {
+     "id": "1bbd2197b81a1ee3",
+     "ts": "2026-12-18T10:10:12+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "198.51.100.23",
+     "user": null,
+     "original": "198.51.100.23 - - [18/Dec/2026:10:10:12 +0000] \"GET /wp-config.php.bak HTTP/1.1\" 404 512 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)\""
+    }
+   ],
+   "actions": [],
+   "merged_alerts": []
+  },
+  {
+   "id": 5,
+   "rule": "web_scanner_ua",
+   "title": "Herramienta de escaneo de vulnerabilidades contra el sitio",
+   "level": "medium",
+   "status": "new",
+   "techniques": [
+    "T1595.002"
+   ],
+   "entities": {
+    "source.ip": [
+     "203.0.113.66"
+    ],
+    "user.name": [],
+    "host.name": []
+   },
+   "first_seen": "2026-12-18T11:00:00+00:00",
+   "last_seen": "2026-12-18T11:00:09+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1595.002",
+     "name": "Active Scanning: Vulnerability Scanning",
+     "tactic": "reconnaissance",
+     "url": "https://attack.mitre.org/techniques/T1595/002/"
+    }
+   ],
+   "events": [
+    {
+     "id": "9ef7c01f62b3c9f1",
+     "ts": "2026-12-18T11:00:00+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:00 +0000] \"GET /api/stock?id=12%27%20OR%20%271%27%3D%271 HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "d89d8ba9d8f28243",
+     "ts": "2026-12-18T11:00:03+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:03 +0000] \"GET /api/stock?id=12%20UNION%20ALL%20SELECT%20NULL%2Cusername%2Cpassword%20FROM%20users-- HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "7a114a024ec88243",
+     "ts": "2026-12-18T11:00:06+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:06 +0000] \"GET /api/stock?id=12%20AND%20SLEEP(5) HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "fb350378595ab835",
+     "ts": "2026-12-18T11:00:09+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:09 +0000] \"GET /api/stock?id=12%20UNION%20SELECT%20table_name%20FROM%20information_schema.tables HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    }
+   ],
+   "actions": [],
+   "merged_alerts": []
+  },
+  {
+   "id": 6,
+   "rule": "web_sqli",
+   "title": "Intento de inyección SQL en una petición web",
+   "level": "high",
+   "status": "new",
+   "techniques": [
+    "T1190"
+   ],
+   "entities": {
+    "source.ip": [
+     "203.0.113.66"
+    ],
+    "user.name": [],
+    "host.name": []
+   },
+   "first_seen": "2026-12-18T11:00:00+00:00",
+   "last_seen": "2026-12-18T11:00:09+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1190",
+     "name": "Exploit Public-Facing Application",
+     "tactic": "initial_access",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ],
+   "events": [
+    {
+     "id": "9ef7c01f62b3c9f1",
+     "ts": "2026-12-18T11:00:00+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:00 +0000] \"GET /api/stock?id=12%27%20OR%20%271%27%3D%271 HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "d89d8ba9d8f28243",
+     "ts": "2026-12-18T11:00:03+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:03 +0000] \"GET /api/stock?id=12%20UNION%20ALL%20SELECT%20NULL%2Cusername%2Cpassword%20FROM%20users-- HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "7a114a024ec88243",
+     "ts": "2026-12-18T11:00:06+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:06 +0000] \"GET /api/stock?id=12%20AND%20SLEEP(5) HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    },
+    {
+     "id": "fb350378595ab835",
+     "ts": "2026-12-18T11:00:09+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:09 +0000] \"GET /api/stock?id=12%20UNION%20SELECT%20table_name%20FROM%20information_schema.tables HTTP/1.1\" 500 512 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\""
+    }
+   ],
+   "actions": [
+    {
+     "id": 8,
+     "alert_id": 6,
+     "action": "enrich_ip",
+     "target": "203.0.113.66",
+     "params": {},
+     "requires_approval": false,
+     "playbook": "bloquear-ataque-web",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.819860+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.822415+00:00",
+     "result": {
+      "ip": "203.0.113.66",
+      "private": true,
+      "events": 47,
+      "datasets": [
+       "linux.auth",
+       "nginx.access"
+      ],
+      "first_seen": "2026-12-18T11:00:00+00:00",
+      "last_seen": "2026-12-18T11:07:50+00:00",
+      "users_tried": [
+       "admin",
+       "deploy",
+       "oracle",
+       "root",
+       "test",
+       "ubuntu"
+      ],
+      "threat_intel": "lista-sintetica: fuerza bruta SSH reportada"
+     }
+    },
+    {
+     "id": 9,
+     "alert_id": 6,
+     "action": "notify",
+     "target": null,
+     "params": {},
+     "requires_approval": false,
+     "playbook": "notificar-todo-lo-alto",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.826201+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.826950+00:00",
+     "result": {
+      "channel": "#soc-alertas",
+      "text": "[HIGH] Intento de inyección SQL en una petición web"
+     }
+    }
+   ],
+   "merged_alerts": []
+  },
+  {
+   "id": 7,
+   "rule": "web_path_traversal",
+   "title": "Intento de recorrido de directorios (path traversal)",
+   "level": "high",
+   "status": "new",
+   "techniques": [
+    "T1190",
+    "T1083"
+   ],
+   "entities": {
+    "source.ip": [
+     "203.0.113.66"
+    ],
+    "user.name": [],
+    "host.name": []
+   },
+   "first_seen": "2026-12-18T11:00:20+00:00",
+   "last_seen": "2026-12-18T11:00:21+00:00",
+   "parent_id": null,
+   "techniques_detail": [
+    {
+     "id": "T1190",
+     "name": "Exploit Public-Facing Application",
+     "tactic": "initial_access",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    },
+    {
+     "id": "T1083",
+     "name": "File and Directory Discovery",
+     "tactic": "discovery",
+     "url": "https://attack.mitre.org/techniques/T1083/"
+    }
+   ],
+   "events": [
+    {
+     "id": "ebe49e0a4004c28d",
+     "ts": "2026-12-18T11:00:20+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:20 +0000] \"GET /static/../../../../etc/passwd HTTP/1.1\" 400 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\""
+    },
+    {
+     "id": "5c030598938a4827",
+     "ts": "2026-12-18T11:00:21+00:00",
+     "dataset": "nginx.access",
+     "action": "http_request",
+     "outcome": "failure",
+     "source_ip": "203.0.113.66",
+     "user": null,
+     "original": "203.0.113.66 - - [18/Dec/2026:11:00:21 +0000] \"GET /descargas?archivo=..%2f..%2f..%2fetc%2fpasswd HTTP/1.1\" 400 512 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\""
+    }
+   ],
+   "actions": [
+    {
+     "id": 10,
+     "alert_id": 7,
+     "action": "enrich_ip",
+     "target": "203.0.113.66",
+     "params": {},
+     "requires_approval": false,
+     "playbook": "bloquear-ataque-web",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.834706+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.837371+00:00",
+     "result": {
+      "ip": "203.0.113.66",
+      "private": true,
+      "events": 47,
+      "datasets": [
+       "linux.auth",
+       "nginx.access"
+      ],
+      "first_seen": "2026-12-18T11:00:00+00:00",
+      "last_seen": "2026-12-18T11:07:50+00:00",
+      "users_tried": [
+       "admin",
+       "deploy",
+       "oracle",
+       "root",
+       "test",
+       "ubuntu"
+      ],
+      "threat_intel": "lista-sintetica: fuerza bruta SSH reportada"
+     }
+    },
+    {
+     "id": 11,
+     "alert_id": 7,
+     "action": "notify",
+     "target": null,
+     "params": {},
+     "requires_approval": false,
+     "playbook": "notificar-todo-lo-alto",
+     "status": "executed",
+     "note": "",
+     "proposed_by": "playbook",
+     "decided_by": null,
+     "decision_reason": null,
+     "created_at": "2026-12-21T20:21:07.840838+00:00",
+     "decided_at": null,
+     "executed_at": "2026-12-21T20:21:07.841674+00:00",
+     "result": {
+      "channel": "#soc-alertas",
+      "text": "[HIGH] Intento de recorrido de directorios (path traversal)"
+     }
+    }
+   ],
+   "merged_alerts": []
+  }
+ ]
+}

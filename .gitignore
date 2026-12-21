@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+lab-logs/
+incidenthub.db
+frontend/node_modules/
+frontend/dist/
+.venv/
+/evidence/
+/anchors/

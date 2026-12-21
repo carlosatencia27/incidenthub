@@ -1,0 +1,80 @@
+name: incidenthub
+# Un solo comando:  docker compose up --build -d --wait db api web  y luego  docker compose run --build --rm lab
+#   Panel: http://localhost:8088
+# Tokens de analista:  docker compose exec api cat /run/lab-secrets/analysts
+x-app: &app
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: incidenthub-app
+  networks: [lab]
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+x-env: &env
+  DATABASE_URL: postgresql+psycopg://incidenthub:${POSTGRES_PASSWORD:-solo-para-uso-local}@db:5432/incidenthub
+  INCIDENTHUB_INGEST_TOKEN_FILE: /run/lab-secrets/ingest
+  INCIDENTHUB_ANALYSTS_FILE: /run/lab-secrets/analysts
+  INCIDENTHUB_CUSTODY_KEY_FILE: /run/lab-secrets/custody_key
+
+services:
+  secrets:
+    <<: *app
+    command: ["python", "-m", "incidenthub.init_secrets", "/run/lab-secrets"]
+    volumes: [labsecrets:/run/lab-secrets]
+    healthcheck: { disable: true }
+    restart: "no"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: incidenthub
+      POSTGRES_USER: incidenthub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solo-para-uso-local}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    networks: [lab]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U incidenthub -d incidenthub"]
+      interval: 5s
+      retries: 10
+
+  # Evidencias, anclas y base de datos viven en volúmenes distintos: alterar uno solo no alcanza para engañar a la cadena.
+  api:
+    <<: *app
+    environment: *env
+    volumes: [labsecrets:/run/lab-secrets:ro, evidence:/var/lib/incidenthub/evidence, anchors:/var/lib/incidenthub/anchors]
+    depends_on:
+      db: { condition: service_healthy }
+      secrets: { condition: service_completed_successfully }
+
+  # Recorre un incidente completo y luego hace de "persona de adentro": altera la base de datos, los archivos y las
+  # anclas sin pasar por la API. Por eso (y solo por eso) este contenedor tiene acceso a todo.
+  lab:
+    <<: *app
+    command: ["incidenthub", "lab"]
+    environment:
+      <<: *env
+      LAB_API: http://api:8000
+    volumes: [labsecrets:/run/lab-secrets:ro, evidence:/var/lib/incidenthub/evidence, anchors:/var/lib/incidenthub/anchors]
+    healthcheck: { disable: true }
+    restart: "no"
+    profiles: [lab]
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8088:8080"
+    networks: [lab]
+    depends_on:
+      api: { condition: service_healthy }
+
+networks:
+  lab:
+
+volumes:
+  dbdata:
+  labsecrets:
+  evidence:
+  anchors:

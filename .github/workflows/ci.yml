@@ -1,0 +1,66 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { python: ["3.11", "3.12", "3.13"] }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install -e ".[server,dev]"
+      - name: Métricas (falla si una alteración no se detecta, si hay una falsa alarma o si las alertas se agrupan mal)
+        run: incidenthub metrics
+      - run: pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  compose:
+    # Todo junto: Postgres + API + panel + laboratorio que altera la evidencia de verdad
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: docker compose up --build -d --wait db api web
+      - name: Laboratorio (falla si algo no da lo esperado)
+        run: docker compose run --build --rm lab
+      - name: 30 escrituras simultáneas no rompen la cadena
+        run: python3 scripts/concurrency_check.py "$(docker compose exec -T api cat /run/lab-secrets/analysts)"
+      - name: Un cambio hecho a mano en Postgres se detecta, y al deshacerlo la cadena vuelve a estar íntegra
+        run: |
+          sql() { docker compose exec -T db psql -U incidenthub -d incidenthub -qAtc "$1"; }
+          ok() { curl -sf -o verify.json http://127.0.0.1:8088/api/verify; python3 -c 'import json; print(json.load(open("verify.json"))["ok"])'; }
+          test "$(ok)" = True
+          SEQ=$(sql "select min(seq) from custody where action='evidencia_accedida'")
+          sql "update custody set actor='camila' where seq=$SEQ"
+          test "$(ok)" = False
+          sql "update custody set actor='laura' where seq=$SEQ"
+          test "$(ok)" = True
+      - name: Sin token no se cambia ni se descarga nada
+        run: |
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8088/api/evidence/1/download)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8088/api/anchors)" = 401
+      - if: always()
+        run: docker compose logs --no-color api | tail -60
+      - if: always()
+        run: docker compose down -v
+
+  security:
+    # Secretos (Gitleaks), código (Semgrep) y dependencias/configuración (Trivy), con las imágenes fijadas de SecureFlow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: bash scripts/security-scan.sh .
