@@ -130,3 +130,7 @@ Más en [docs/threat-model.md](docs/threat-model.md) y [SECURITY.md](SECURITY.md
 ## Licencia
 
 MIT
+
+---
+
+**Created By: Carlos Atencia**
